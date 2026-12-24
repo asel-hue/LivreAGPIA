@@ -2,9 +2,11 @@ package com.agpia.livre
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.Gravity
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -57,6 +59,7 @@ class MainActivity : AppCompatActivity() {
         supportActionBar?.title = getString(R.string.home_title)
 
         setupRecyclerView()
+        stackCopticDayIfNarrow()
         binding.cardResume.setOnClickListener { openReading(prefsManager.getLastChapter()) }
         binding.buttonDailyReadings.setOnClickListener {
             if (!CopticToday.openReadings(this, LocalDate.now())) {
@@ -74,6 +77,21 @@ class MainActivity : AppCompatActivity() {
         // Titres dans les langues choisies (peuvent avoir changé depuis les paramètres).
         refreshChapters()
         refreshCopticDay()
+    }
+
+    /** Écran étroit ou très gros caractères : le bouton des lectures passe sous la date au lieu de l'écraser. */
+    private fun stackCopticDayIfNarrow() {
+        val config = resources.configuration
+        // Largeur ramenée à une taille de texte normale : 260 dp suffisent pour la date et le bouton côte à côte.
+        if (config.screenWidthDp / config.fontScale >= 260f) return
+        binding.copticDayContent.orientation = LinearLayout.VERTICAL
+        binding.copticDayContent.gravity = Gravity.START
+        binding.copticDayTexts.layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        // Aligne le libellé du bouton sur la date.
+        binding.buttonDailyReadings.setPaddingRelative(0, 0, 0, 0)
     }
 
     /**
