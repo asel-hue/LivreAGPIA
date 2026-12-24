@@ -56,6 +56,9 @@
     <string name="about">À propos</string>
     <string name="about_app_version">Version de l\'application : %1$s (%2$d)</string>
     <string name="about_content_version">Version du contenu : %1$d (%2$s)</string>
+    <string name="about_preface_title">Préface</string>
+    <!-- Vide : la rubrique est masquée. -->
+    <string name="about_preface_text" translatable="false" />
     <string name="about_sources_title">Sources des textes</string>
     <string name="about_sources_text"><![CDATA[• Texte français : <i>AGPIA : les prières des heures</i>, édition 2009, Église copte orthodoxe Archange Michel et Saint Georges (Villejuif) ; traduction non officielle du sous-diacre Naguy Wasfy.<br/>• Texte arabe : <a href="https://st-takla.org/Agpeya_.html">st-takla.org</a> (الأجبية).<br/>• Formules et répons coptes : texte liturgique copte traditionnel.<br/>• Illustrations : livre français.]]></string>
     <string name="about_font_title">Police copte</string>

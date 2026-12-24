@@ -56,6 +56,7 @@
     <string name="about">حول التطبيق</string>
     <string name="about_app_version">إصدار التطبيق: %1$s (%2$d)</string>
     <string name="about_content_version">إصدار المحتوى: %1$d (%2$s)</string>
+    <string name="about_preface_title">مقدمة</string>
     <string name="about_sources_title">مصادر النصوص</string>
     <string name="about_sources_text"><![CDATA[• النص الفرنسي: <i>AGPIA : les prières des heures</i>، طبعة 2009، الكنيسة القبطية الأرثوذكسية للملاك ميخائيل ومار جرجس (فيلجويف، فرنسا)؛ ترجمة غير رسمية للشماس ناجي وصفي.<br/>• النص العربي: <a href="https://st-takla.org/Agpeya_.html">st-takla.org</a> (الأجبية).<br/>• الصيغ والمردّات القبطية: النص الليتورجي القبطي التقليدي.<br/>• الصور: الكتاب الفرنسي.]]></string>
     <string name="about_font_title">الخط القبطي</string>
