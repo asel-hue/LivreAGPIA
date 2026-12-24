@@ -9,6 +9,8 @@ build_content_manifest.py — valide le contenu du livre et (ré)écrit app/src/
     python scripts/build_content_manifest.py --no-bump  # idem sans incrémenter contentVersion (ex. correction de typo déjà publiée ?)
     python scripts/build_content_manifest.py --check    # valide seulement (aucune écriture) ; code retour 1 si le contenu
                                                         # est invalide ou si le manifeste n'est plus à jour (hash/taille/fichiers)
+    python scripts/build_content_manifest.py --prive    # même chose pour le contenu privé superposé (contenu-prive/, hors git) :
+                                                        # ses fichiers remplacent ceux du contenu public ; seul SON manifeste est écrit
 
 Ce que le script vérifie, pour chaque dossier de langue <lang>/ :
   - fichiers chapter1.json … chapterN.json en UTF-8 sans BOM, JSON valide ;
@@ -36,6 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BOOK_DIR = ROOT / 'app' / 'src' / 'main' / 'assets' / 'book'
 MANIFEST = BOOK_DIR / 'manifest.json'
+PRIVATE_BOOK_DIR = ROOT / 'contenu-prive' / 'assets' / 'book'
 SCHEMA_VERSION = 1
 CHAPTER_RE = re.compile(r'^chapter(\d+)\.json$')
 KINDS = {'group', 'psalm'}
@@ -97,11 +100,12 @@ def structure(data: dict):
     return [(s['id'], s.get('kind'), s.get('groupEnd')) for s in data['sections']]
 
 
-def scan_languages() -> dict:
-    """{lang: {num: Path}} pour chaque dossier de langue contenant des chapter*.json."""
+def scan_languages(overlay=None) -> dict:
+    """{lang: {num: Path}} pour chaque dossier de langue contenant des chapter*.json ; ceux d'[overlay] l'emportent."""
     langs = {}
-    for d in sorted(p for p in BOOK_DIR.iterdir() if p.is_dir()):
-        files = {}
+    dirs = [d for base in (BOOK_DIR, overlay) if base for d in sorted(base.iterdir()) if d.is_dir()]
+    for d in dirs:
+        files = langs.get(d.name, {})
         for f in d.iterdir():
             m = CHAPTER_RE.match(f.name)
             if m:
@@ -147,10 +151,10 @@ def file_entries(langs: dict) -> dict:
     return entries
 
 
-def read_manifest():
-    if not MANIFEST.exists():
+def read_manifest(path: Path):
+    if not path.exists():
         return None
-    raw = MANIFEST.read_bytes()
+    raw = path.read_bytes()
     if raw.startswith(b'\xef\xbb\xbf'):
         raise ContentError('manifest.json : BOM UTF-8 interdit')
     return json.loads(raw.decode('utf-8'))
@@ -160,13 +164,19 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description='Valide le contenu du livre et met à jour manifest.json (voir en-tête du fichier).')
     ap.add_argument('--check', action='store_true', help='valider seulement, sans écrire (code 1 si invalide ou manifeste obsolète)')
     ap.add_argument('--no-bump', action='store_true', help="ne pas incrémenter contentVersion")
+    ap.add_argument('--prive', action='store_true', help='traiter le contenu privé superposé (contenu-prive/)')
     args = ap.parse_args(argv)
+    overlay = PRIVATE_BOOK_DIR if args.prive else None
+    manifest_path = overlay / 'manifest.json' if overlay else MANIFEST
+    if overlay and not overlay.is_dir():
+        print(f'ERREUR : {overlay} introuvable.', file=sys.stderr)
+        return 1
 
     try:
-        langs = scan_languages()
+        langs = scan_languages(overlay)
         chapter_count = validate(langs)
         entries = file_entries(langs)
-        old = read_manifest()
+        old = read_manifest(manifest_path)
     except ContentError as e:
         print(f'ERREUR : {e}', file=sys.stderr)
         return 1
@@ -215,7 +225,7 @@ def main(argv=None) -> int:
         'languages': languages,
         'files': entries,
     }
-    with MANIFEST.open('w', encoding='utf-8', newline='\n') as f:
+    with manifest_path.open('w', encoding='utf-8', newline='\n') as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
         f.write('\n')
     print(f'manifest.json écrit : contentVersion {version}, updatedAt {manifest["updatedAt"]}, '

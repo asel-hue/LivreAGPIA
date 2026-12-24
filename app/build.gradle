@@ -30,6 +30,18 @@ android {
         }
     }
 
+    // Contenu privé facultatif (dossier ignoré par git) : s'il existe, ses fichiers remplacent ceux
+    // de src/main dans les APK compilés ici. Absent d'un clone public, qui garde le contenu publié.
+    def privateContent = rootProject.file('contenu-prive')
+    if (privateContent.isDirectory()) {
+        ['debug', 'release'].each { type ->
+            sourceSets.named(type) {
+                assets.srcDir(new File(privateContent, 'assets'))
+                res.srcDir(new File(privateContent, 'res'))
+            }
+        }
+    }
+
     compileOptions {
         // java.time (utilisé par coptic-calendar-core) sur API 24-25.
         coreLibraryDesugaringEnabled true

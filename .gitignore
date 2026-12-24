@@ -115,3 +115,6 @@ desktop.ini
 # Fichiers temporaires OneDrive / Office
 ~$*
 *.tmp
+
+# Contenu privé non publié, superposé au contenu public à la compilation (voir app/build.gradle)
+/contenu-prive/
