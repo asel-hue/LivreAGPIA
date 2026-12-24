@@ -63,6 +63,22 @@
                     tools:text="Version du contenu : 1 (2026-10-26)" />
             </LinearLayout>
 
+            <LinearLayout
+                android:id="@+id/groupPreface"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.LivreAGPIA.SettingsHeader"
+                    android:text="@string/about_preface_title" />
+
+                <TextView
+                    android:id="@+id/textViewPreface"
+                    style="@style/Widget.LivreAGPIA.AboutBody"
+                    tools:text="@string/about_preface_text" />
+            </LinearLayout>
+
             <TextView
                 style="@style/Widget.LivreAGPIA.SettingsHeader"
                 android:text="@string/about_sources_title" />

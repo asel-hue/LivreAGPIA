@@ -56,6 +56,7 @@
     <string name="about">حول التطبيق</string>
     <string name="about_app_version">إصدار التطبيق: %1$s (%2$d)</string>
     <string name="about_content_version">إصدار المحتوى: %1$d (%2$s)</string>
+    <string name="about_preface_title">مقدمة</string>
     <string name="about_sources_title">مصادر النصوص</string>
     <string name="about_sources_text"><![CDATA[• النص الفرنسي: <i>AGPIA : les prières des heures</i>، طبعة 2009، الكنيسة القبطية الأرثوذكسية للملاك ميخائيل ومار جرجس (فيلجويف، فرنسا)؛ ترجمة غير رسمية للشماس ناجي وصفي.<br/>• النص العربي: <a href="https://st-takla.org/Agpeya_.html">st-takla.org</a> (الأجبية).<br/>• الصيغ والمردّات القبطية: النص الليتورجي القبطي التقليدي.<br/>• الصور: الكتاب الفرنسي.]]></string>
     <string name="about_font_title">الخط القبطي</string>
@@ -87,4 +88,24 @@
 
     <string name="navigation_drawer_open">فتح قائمة السواعي</string>
     <string name="navigation_drawer_close">إغلاق قائمة السواعي</string>
+
+    <!-- اليوم القبطي ورابط القطمارس -->
+    <string name="coptic_date_format">%1$d %2$s %3$d ش</string>
+    <string name="daily_readings">قراءات اليوم</string>
+    <string name="daily_readings_unavailable">ثبّت تطبيق القطمارس القبطي لقراءة قراءات اليوم.</string>
+    <string-array name="coptic_months">
+        <item>توت</item>
+        <item>بابه</item>
+        <item>هاتور</item>
+        <item>كيهك</item>
+        <item>طوبه</item>
+        <item>أمشير</item>
+        <item>برمهات</item>
+        <item>برموده</item>
+        <item>بشنس</item>
+        <item>بؤونه</item>
+        <item>أبيب</item>
+        <item>مسرى</item>
+        <item>النسيء</item>
+    </string-array>
 </resources>

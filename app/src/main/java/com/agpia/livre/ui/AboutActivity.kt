@@ -7,6 +7,7 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.text.HtmlCompat
+import androidx.core.view.isVisible
 import com.agpia.livre.BuildConfig
 import com.agpia.livre.R
 import com.agpia.livre.data.BookRepository
@@ -14,7 +15,7 @@ import com.agpia.livre.databinding.ActivityAboutBinding
 import com.agpia.livre.utils.applySystemBarInsets
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-/** « À propos » : versions, sources des textes, police copte, droits et confidentialité. */
+/** « À propos » : versions, préface, sources des textes, police copte, droits et confidentialité. */
 class AboutActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAboutBinding
 
@@ -36,6 +37,8 @@ class AboutActivity : AppCompatActivity() {
         binding.textViewContentVersion.text =
             getString(R.string.about_content_version, manifest.contentVersion, manifest.updatedAt)
 
+        binding.groupPreface.isVisible = getString(R.string.about_preface_text).isNotEmpty()
+        binding.textViewPreface.setHtml(R.string.about_preface_text)
         binding.textViewSources.setHtml(R.string.about_sources_text)
         binding.textViewFont.setHtml(R.string.about_font_text)
         binding.textViewRights.setHtml(R.string.about_rights_text)
